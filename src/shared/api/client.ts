@@ -6,15 +6,17 @@ type RequestOptions = {
 };
 
 async function request<T>(method: string, url: string, body?: unknown, opts: RequestOptions = {}): Promise<T> {
-  const res = await fetch(url, {
+  const init: RequestInit = {
     method,
     headers: {
       'Content-Type': 'application/json',
       ...opts.headers,
     },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-    signal: opts.signal,
-  });
+  };
+  if (body !== undefined) init.body = JSON.stringify(body);
+  if (opts.signal) init.signal = opts.signal;
+
+  const res = await fetch(url, init);
 
   if (!res.ok) {
     let payload: { code: string; message: string; details?: Record<string, unknown> };
