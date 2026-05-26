@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+@theme {
+  --color-bg: var(--theme-bg);
+  --color-fg: var(--theme-fg);
+  --color-surface: var(--theme-surface);
+  --color-surface-muted: var(--theme-surface-muted);
+  --color-border: var(--theme-border);
+  --color-primary: var(--theme-primary);
+  --color-primary-fg: var(--theme-primary-fg);
+  --color-danger: var(--theme-danger);
+  --color-danger-fg: var(--theme-danger-fg);
+  --color-success: var(--theme-success);
+  --color-muted: var(--theme-muted);
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@import "./shared/ui/theme/theme.css";
