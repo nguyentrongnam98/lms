@@ -32,3 +32,24 @@ Enforced by ESLint (`no-restricted-imports`) + architecture tests (`tests/archit
 - `src/shared/` — design system, lib, api, store, types, config
 - `src/mocks/` — MSW handlers, seed, persistence
 - `tests/` — architecture + E2E
+
+## Foundation progress
+
+Plan 1 (Foundation) complete:
+- [x] Project scaffold (Vite, TS strict, path aliases, ESLint with boundary rules)
+- [x] Tooling (Vitest 3 + jsdom, Playwright, MSW)
+- [x] Design system: theme (CSS vars + ThemeProvider), layouts (Stack/Grid/Container), 12 components, 6 primitives, 1 widget
+- [x] Shared infra: types (User, Pagination, Brand), lib (cn, date, format, validators), API client + query client, Zustand session/UI stores
+- [x] Mock backend: MSW + db persistence + factory (empty handler list — modules append)
+- [x] App shell: providers, AppLayout/AuthLayout/LessonPlayerLayout, RootErrorBoundary, UI showcase at `/__ui`
+- [x] Architecture boundary tests
+
+39 tests across 10 files. Visit `/__ui` in dev to see all design system components.
+
+Next: Plan 2 (Auth module).
+
+## Notable foundation decisions
+
+- **Vitest upgraded to v3**: vitest@2 ships vite@5 types which conflict with vite@6 plugins (`PluginOption` mismatch). v3 resolves cleanly.
+- **localStorage polyfill in tests**: Node 25's experimental `localStorage` stub lacks Web Storage methods (`setItem` etc). `vitest.setup.ts` overrides with an in-memory `Storage` implementation.
+- **`vite-env.d.ts`** added at scaffold to make `import './index.css'` typecheck under strict mode.
